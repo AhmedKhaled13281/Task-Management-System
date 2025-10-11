@@ -1,36 +1,52 @@
 
-import express, { type Request, type Response } from 'express';
+import express, {  type NextFunction, type Request, type Response } from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import UserRouter from './Core/Routes/user.route.js'
+import BoardRouter from './Features/Board/board.route.js'
+import TaskRouter from './Features/Task/task.route.js'
 
-// Load environment variables from .env file
+interface AppError extends Error {
+  statusCode?: number
+  status?: string
+}
+
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT
 const MONGO_URI = process.env.MONGODB_URI as string;
 
-// Middleware to parse JSON bodies
 app.use(express.json());
 
-// --- Database Connection ---
 mongoose.connect(MONGO_URI)
   .then(() => console.log('MongoDB connected successfully.'))
   .catch((err : unknown) => console.error('MongoDB connection error:', err));
 
-// --- Basic Route ---
-app.use()
+app.use('/user' , UserRouter)
+app.use('/board' , BoardRouter)
+app.use('/task' ,TaskRouter)
 
-// app.get('/', (req: Request, res: Response) => {
-//   res.status(200).json({ 
-//     message: 'TS-Express server is running!',
-//     dbStatus: mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected'
-//   });
-// });
 
-// --- Server Start ---
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
-  //console.log('Use "npm run dev" to start in development mode.');
 });
+
+app.use((req: Request, res: Response) => {
+  res.status(404).json({
+    status: 'fail',
+    message: `Cannot find ${req.originalUrl} on this server!`,
+  })
+})
+
+
+app.use((err : AppError , req : Request , res : Response , next : NextFunction) => {
+    err.status = err.status || 'Error'
+    err.statusCode = err.statusCode || 500
+
+    res.status(err.statusCode).json({
+        message : err.message,
+        status : err.status
+    })
+})
 
