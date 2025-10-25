@@ -1,12 +1,25 @@
-import { handleReqRes } from "../../Utilities/handleReqRes.js";
+import { createBoard, updateBoard , deleteBoard} from "./board.controller.js";
+import  { createRouter } from "../../Utilities/createRouter.js";
 import { Router } from "express";
-import { isAuthorized } from "../../Core/Controllers/user.controller.js";
-import { createBoard, updateBoard } from "./board.controller.js";
 
-const router : Router = Router()
+const boardRouter = Router()
 
-router.post('/' , isAuthorized , handleReqRes(createBoard))
+createRouter(boardRouter , createBoard, {
+  isAuthorized: true,
+  reqMethod: "post",
+  endpoint: "/",
+});
 
-router.patch('/:id' , isAuthorized , handleReqRes(updateBoard))
+createRouter(boardRouter , updateBoard, {
+  isAuthorized: true,
+  reqMethod: "patch",
+  endpoint: "/:id",
+});
 
-export default router;
+createRouter(boardRouter , deleteBoard, {
+  isAuthorized: true,
+  reqMethod: "delete",
+  endpoint: "/:id",
+});
+
+export default boardRouter;

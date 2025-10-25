@@ -9,9 +9,11 @@ export const createBoard = async (
   next: NextFunction
 ) => {
   const boardData: BoardBody = req.body;
+
   if (!boardData.name || !boardData.description) {
     throw new Error("Please send Name and Description!");
   }
+
   const boardService = await BoardService.createBoard(boardData, req.user!._id);
 
   return res
@@ -24,11 +26,34 @@ export const updateBoard = async (
   res: Response,
   next: NextFunction
 ) => {
-  const { id } = req.params as { id: string };
+  const { id } = req.params;
+
+  if (!id) {
+    return res.status(404).json({ message: "Board ID  is not Existed" });
+  }
+
   const boardData: BoardBody = req.body;
   const boardService = await BoardService.updateBoard(id, boardData);
 
   return res
     .status(200)
     .json({ message: "Board Has been Updated Successfully!" });
+};
+
+export const deleteBoard = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  const { id } = req.params;
+
+  if (!id) {
+    return res.status(404).json({ message: "Board ID  is not Existed" });
+  }
+
+  const boardService = await BoardService.deleteBoard(id);
+
+  return res
+    .status(200)
+    .json({ message: "Board Has been Deleted Successfully!" });
 };

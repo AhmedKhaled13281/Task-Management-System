@@ -2,9 +2,26 @@ import { handleReqRes } from "../../Utilities/handleReqRes.js";
 import { Router } from "express";
 import { isAuthorized } from "../../Core/Controllers/user.controller.js";
 import { TaskController } from "./task.controller.js";
+import  { createRouter } from "../../Utilities/createRouter.js";
 
-const router : Router = Router()
+const taskRouter = Router()
 
-router.post('/' , isAuthorized , handleReqRes(TaskController.createTask))
+createRouter(taskRouter , TaskController.createTask, {
+  isAuthorized: true,
+  reqMethod: "post",
+  endpoint: "/",
+});
 
-export default router
+createRouter(taskRouter , TaskController.getTask, {
+  isAuthorized: true,
+  reqMethod: "get",
+  endpoint: "/:id",
+});
+
+createRouter(taskRouter , TaskController.deleteTask, {
+  isAuthorized: true,
+  reqMethod: "delete",
+  endpoint: "/:id",
+});
+
+export default taskRouter;

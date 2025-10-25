@@ -1,4 +1,4 @@
-import type { ObjectId } from "mongoose";
+import type { ObjectId , Document} from "mongoose";
 
 export interface ITask {
     title : string;
@@ -11,4 +11,12 @@ export interface ITask {
     taskDeadline ?: Date
 }
 
+export interface ITaskDoc extends ITask {
+  createdAt?: Date;
+  updatedAt?: Date;
+  _id?: any
+}
+
 export type TaskBody = Omit<ITask , 'owner'>
+
+// export type TaskResponse = ITask & IMongoDBDOc

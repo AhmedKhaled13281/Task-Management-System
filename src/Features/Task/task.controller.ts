@@ -9,10 +9,43 @@ const createTask = async (
   res: Response,
   next: NextFunction
 ) => {
-    const taskBody : TaskBody = req.body
-    const taskService = await TaskService.createTask(taskBody ,  req.user!._id)
-    const updateBoard = await BoardService.updateBoardTasks(taskBody.board , taskService._id)
-    res.status(200).json({message : 'Task has been created Successfully!'})
-  };
+  const taskBody: TaskBody = req.body;
+  const taskService = await TaskService.createTask(taskBody, req.user!._id);
 
-export const TaskController = {createTask};
+  const updateBoard = await BoardService.updateBoardTasks(
+    taskBody.board,
+    taskService._id
+  );
+
+  res.status(200).json({ message: "Task has been created Successfully!" });
+};
+
+const getTask = async (req: AuthRequest, res: Response, next: NextFunction) => {
+  const { id } = req.params;
+
+  if (!id) {
+    return res.status(400).json({ message: "Task ID is required" });
+  }
+
+  const taskService = await TaskService.getTask(id);
+
+  res.status(200).json(taskService);
+};
+
+const deleteTask = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  const { id } = req.params;
+
+  if (!id) {
+    return res.status(400).json({ message: "Task ID is required" });
+  }
+
+  const taskService = await TaskService.deleteTask(id);
+
+  res.status(200).json({ message: "Task has been Deleted Successfully!" });
+};
+
+export const TaskController = { createTask, getTask, deleteTask };
