@@ -6,10 +6,10 @@ import  { createRouter } from "../../Utilities/createRouter.js";
 
 const taskRouter = Router()
 
-createRouter(taskRouter , TaskController.createTask, {
+createRouter(taskRouter , TaskController.createTask as any, {
   isAuthorized: true,
   reqMethod: "post",
-  endpoint: "/",
+  endpoint: "/:userId",
 });
 
 createRouter(taskRouter , TaskController.getTask, {

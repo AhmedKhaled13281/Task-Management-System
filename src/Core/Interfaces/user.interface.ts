@@ -8,6 +8,10 @@ export interface IUser {
     userName : string,
 }
 
+export interface IUserParams {
+  userId : string
+}
+
 export interface MongoDBDoc {
     _id : Types.ObjectId,
     __v : number
@@ -20,3 +24,5 @@ export type UserSignIn = Pick<IUser , 'email' | 'password'>
 export interface AuthRequest extends Request {
   user?: IUser & MongoDBDoc;
 }
+
+export type TypedRequest<B = {}, P = {}> = Request<P, {}, B>;

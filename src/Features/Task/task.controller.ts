@@ -1,16 +1,22 @@
 import type { NextFunction, Request, Response } from "express";
-import type { AuthRequest } from "../../Core/Interfaces/user.interface.js";
+import type { AuthRequest , IUserParams   , TypedRequest} from "../../Core/Interfaces/user.interface.js";
 import type { TaskBody } from "./task.interface.js";
 import { TaskService } from "./task.service.js";
 import { BoardService } from "../Board/board.service.js";
 
+
 const createTask = async (
-  req: AuthRequest,
+  // req: AuthRequest,
+  req : TypedRequest<TaskBody , IUserParams>,
   res: Response,
   next: NextFunction
 ) => {
   const taskBody: TaskBody = req.body;
-  const taskService = await TaskService.createTask(taskBody, req.user!._id);
+  console.log(req.params.userId)
+  if(!req.params.userId){
+    res.status(404).json({message : 'No User Id'})
+  }
+  const taskService = await TaskService.createTask(taskBody, req?.params?.userId);
 
   const updateBoard = await BoardService.updateBoardTasks(
     taskBody.board,

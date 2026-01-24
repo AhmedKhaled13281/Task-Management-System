@@ -4,7 +4,7 @@ import type { TaskBody  , ITaskDoc} from "./task.interface.js";
 import { BoardService } from "../Board/board.service.js";
 import BoardModel from "../Board/board.shcema.js";
 
-const createTask = async (taskData: TaskBody, userId: Types.ObjectId) => {
+const createTask = async (taskData: TaskBody, userId: string) => {
   const task : ITaskDoc = await TaskModel.create({ ...taskData, owner: userId });
   return task;
 };
